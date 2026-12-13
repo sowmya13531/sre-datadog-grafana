@@ -1,0 +1,63 @@
+name: CI
+
+# Offline checks only: no secrets, no network calls to Datadog, Grafana or Claude.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: grafana/requirements.txt
+
+      - name: Install the only third-party packages (OpenTelemetry)
+        run: python -m pip install -r grafana/requirements.txt
+
+      - name: Unit tests (Datadog half and Grafana half)
+        run: python lab.py test
+
+      - name: Unit tests (AI Incident Triage)
+        run: python -m unittest discover -s ai/tests
+
+      - name: Safety gate checklist
+        run: python lab.py gate
+
+      - name: Leak check (no tokens or real-looking emails in the repo)
+        run: python lab.py leakcheck
+
+      - name: Dry run (builds the whole story offline, sends nothing)
+        run: python lab.py dry-run
+
+      - name: AI Incident Triage self-test (offline, no Claude call)
+        run: python ai/triage.py selftest
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail if a key file or env file was committed
+        run: |
+          if git ls-files | grep -Ei '(^|/)(\.env|dd\.env|grafana\.env)$|\.env$'; then
+            echo "A .env file is tracked. Remove it and rotate the keys."; exit 1; fi
+          echo "No env files tracked."

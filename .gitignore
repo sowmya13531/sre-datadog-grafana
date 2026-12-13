@@ -1,0 +1,9 @@
+.env
+*.env
+out/
+audit/
+ai/out/
+.venv/
+__pycache__/
+.ruff_cache/
+.dd_state.json

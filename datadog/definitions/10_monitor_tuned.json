@@ -1,0 +1,20 @@
+{
+  "kind": "monitor",
+  "ref": "tuned",
+  "spec": {
+    "name": "[lab] Checkout incident (tuned: errors AND slow payment)",
+    "type": "composite",
+    "query": "{{monitor.error_rate}} && {{monitor.latency}}",
+    "message": "Both the error rate AND the payment latency are bad: fewer false alarms than either alone. Lab monitor on fake data. No notification is configured: look at the Datadog Monitors page.",
+    "tags": [
+      "lab:true",
+      "team:payments",
+      "env:lab",
+      "owner:lab-owner"
+    ],
+    "options": {
+      "notify_no_data": false,
+      "renotify_interval": 0
+    }
+  }
+}

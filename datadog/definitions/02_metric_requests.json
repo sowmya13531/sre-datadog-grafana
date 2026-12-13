@@ -1,0 +1,24 @@
+{
+  "kind": "metric",
+  "ref": "requests",
+  "spec": {
+    "data": {
+      "id": "lab.checkout.requests",
+      "type": "logs_metrics",
+      "attributes": {
+        "compute": {
+          "aggregation_type": "count"
+        },
+        "filter": {
+          "query": "source:incident-lab service:checkout"
+        },
+        "group_by": [
+          {
+            "path": "service",
+            "tag_name": "service"
+          }
+        ]
+      }
+    }
+  }
+}

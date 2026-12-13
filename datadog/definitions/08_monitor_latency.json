@@ -1,0 +1,25 @@
+{
+  "kind": "monitor",
+  "ref": "latency",
+  "spec": {
+    "name": "[lab] Payment p95 latency high",
+    "type": "query alert",
+    "query": "avg(last_5m):p95:lab.payment.duration{*} > 1000",
+    "message": "Payment p95 latency is above 1000 ms. Lab monitor on fake data. No notification is configured: look at the Datadog Monitors page.",
+    "tags": [
+      "lab:true",
+      "team:payments",
+      "env:lab",
+      "owner:lab-owner"
+    ],
+    "options": {
+      "thresholds": {
+        "critical": 1000
+      },
+      "notify_no_data": false,
+      "renotify_interval": 0,
+      "evaluation_delay": 60,
+      "include_tags": false
+    }
+  }
+}

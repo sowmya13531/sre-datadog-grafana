@@ -1,0 +1,15 @@
+# secrets - never commit
+.env
+*.env
+dd.env
+grafana.env
+# generated / local
+out/
+audit/
+ai/out/
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.dd_state.json
+*.log

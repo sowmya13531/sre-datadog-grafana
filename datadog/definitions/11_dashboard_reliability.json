@@ -1,0 +1,105 @@
+{
+  "kind": "dashboard",
+  "ref": "reliability",
+  "spec": {
+    "title": "[lab] Checkout reliability",
+    "description": "Error rate, latency and deploy markers together. Fake data.",
+    "layout_type": "ordered",
+    "tags": [
+      "team:payments"
+    ],
+    "widgets": [
+      {
+        "definition": {
+          "type": "timeseries",
+          "title": "Checkout error rate (%)",
+          "show_legend": false,
+          "events": [
+            {
+              "q": "tags:lab:true"
+            }
+          ],
+          "requests": [
+            {
+              "response_format": "timeseries",
+              "display_type": "line",
+              "formulas": [
+                {
+                  "formula": "100 * errors / requests"
+                }
+              ],
+              "queries": [
+                {
+                  "data_source": "metrics",
+                  "name": "errors",
+                  "query": "sum:lab.checkout.errors{*}.as_count()"
+                },
+                {
+                  "data_source": "metrics",
+                  "name": "requests",
+                  "query": "sum:lab.checkout.requests{*}.as_count()"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "definition": {
+          "type": "timeseries",
+          "title": "Payment p95 latency (ms)",
+          "show_legend": false,
+          "events": [
+            {
+              "q": "tags:lab:true"
+            }
+          ],
+          "requests": [
+            {
+              "response_format": "timeseries",
+              "display_type": "line",
+              "queries": [
+                {
+                  "data_source": "metrics",
+                  "name": "p95",
+                  "query": "p95:lab.payment.duration{*}"
+                }
+              ],
+              "formulas": [
+                {
+                  "formula": "p95"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "definition": {
+          "type": "slo",
+          "title": "Checkout SLO",
+          "view_type": "detail",
+          "slo_id": "{{slo.checkout}}",
+          "time_windows": [
+            "7d"
+          ],
+          "show_error_budget": true,
+          "view_mode": "overall"
+        }
+      },
+      {
+        "definition": {
+          "type": "manage_status",
+          "title": "Lab monitors",
+          "display_format": "countsAndList",
+          "color_preference": "text",
+          "query": "tag:lab:true",
+          "summary_type": "monitors",
+          "sort": "status,asc",
+          "show_last_triggered": false,
+          "hide_zero_counts": false
+        }
+      }
+    ]
+  }
+}

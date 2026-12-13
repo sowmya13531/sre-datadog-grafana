@@ -1,0 +1,26 @@
+{
+  "kind": "monitor",
+  "ref": "error_rate",
+  "spec": {
+    "name": "[lab] Checkout error rate high (basic)",
+    "type": "query alert",
+    "query": "sum(last_5m):sum:lab.checkout.errors{*}.as_count() / sum:lab.checkout.requests{*}.as_count() * 100 > 5",
+    "message": "Checkout error rate is above 5%. Lab monitor on fake data. No notification is configured: look at the Datadog Monitors page.",
+    "tags": [
+      "lab:true",
+      "team:payments",
+      "env:lab",
+      "owner:lab-owner"
+    ],
+    "options": {
+      "thresholds": {
+        "critical": 5,
+        "warning": 2
+      },
+      "notify_no_data": false,
+      "renotify_interval": 0,
+      "evaluation_delay": 60,
+      "include_tags": false
+    }
+  }
+}

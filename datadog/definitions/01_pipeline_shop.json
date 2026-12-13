@@ -1,0 +1,46 @@
+{
+  "kind": "pipeline",
+  "ref": "shop",
+  "spec": {
+    "name": "[lab] Fake shop pipeline",
+    "is_enabled": true,
+    "filter": {
+      "query": "source:incident-lab"
+    },
+    "processors": [
+      {
+        "type": "grok-parser",
+        "name": "Parse the key=value message",
+        "is_enabled": true,
+        "source": "message",
+        "samples": [
+          "service=checkout route=\"POST /checkout\" status=504 duration_ms=2611 order=ORD-01234 reason=payment_gateway_timeout email=none msg=\"POST /checkout -> 504 in 2611 ms\""
+        ],
+        "grok": {
+          "support_rules": "",
+          "match_rules": "lab_rule service=%{notSpace:svc} route=\"%{data:http.route}\" status=%{integer:http.status_code} duration_ms=%{integer:duration_ms} order=%{notSpace:order_id} reason=%{notSpace:reason} email=%{notSpace:email} msg=\"%{data:msg}\""
+        }
+      },
+      {
+        "type": "category-processor",
+        "name": "Outcome",
+        "is_enabled": true,
+        "target": "lab.outcome",
+        "categories": [
+          {
+            "filter": {
+              "query": "@http.status_code:[500 TO 599]"
+            },
+            "name": "failed"
+          },
+          {
+            "filter": {
+              "query": "@http.status_code:[200 TO 499]"
+            },
+            "name": "ok"
+          }
+        ]
+      }
+    ]
+  }
+}

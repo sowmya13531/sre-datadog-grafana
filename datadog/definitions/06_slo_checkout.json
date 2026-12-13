@@ -1,0 +1,26 @@
+{
+  "kind": "slo",
+  "ref": "checkout",
+  "spec": {
+    "name": "[lab] Checkout success 99.5%",
+    "type": "metric",
+    "description": "Share of checkout requests that did not fail (status below 500). Fake data.",
+    "query": {
+      "numerator": "sum:lab.checkout.good{*}.as_count()",
+      "denominator": "sum:lab.checkout.requests{*}.as_count()"
+    },
+    "thresholds": [
+      {
+        "timeframe": "7d",
+        "target": 99.5,
+        "warning": 99.9
+      }
+    ],
+    "tags": [
+      "lab:true",
+      "team:payments",
+      "env:lab",
+      "owner:lab-owner"
+    ]
+  }
+}

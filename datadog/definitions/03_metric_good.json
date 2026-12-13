@@ -1,0 +1,24 @@
+{
+  "kind": "metric",
+  "ref": "good",
+  "spec": {
+    "data": {
+      "id": "lab.checkout.good",
+      "type": "logs_metrics",
+      "attributes": {
+        "compute": {
+          "aggregation_type": "count"
+        },
+        "filter": {
+          "query": "source:incident-lab service:checkout @http.status_code:[200 TO 499]"
+        },
+        "group_by": [
+          {
+            "path": "service",
+            "tag_name": "service"
+          }
+        ]
+      }
+    }
+  }
+}

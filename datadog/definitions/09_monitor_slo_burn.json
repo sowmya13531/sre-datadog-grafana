@@ -1,0 +1,23 @@
+{
+  "kind": "monitor",
+  "ref": "slo_burn",
+  "spec": {
+    "name": "[lab] Checkout SLO burn rate",
+    "type": "slo alert",
+    "query": "burn_rate(\"{{slo.checkout}}\").over(\"7d\").long_window(\"1h\").short_window(\"5m\") > 14.4",
+    "message": "The checkout error budget is burning fast. Lab monitor on fake data. No notification is configured: look at the Datadog Monitors page.",
+    "tags": [
+      "lab:true",
+      "team:payments",
+      "env:lab",
+      "owner:lab-owner"
+    ],
+    "options": {
+      "thresholds": {
+        "critical": 14.4
+      },
+      "notify_no_data": false,
+      "renotify_interval": 0
+    }
+  }
+}

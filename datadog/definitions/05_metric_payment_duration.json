@@ -1,0 +1,21 @@
+{
+  "kind": "metric",
+  "ref": "payment_duration",
+  "spec": {
+    "data": {
+      "id": "lab.payment.duration",
+      "type": "logs_metrics",
+      "attributes": {
+        "compute": {
+          "aggregation_type": "distribution",
+          "path": "@duration_ms",
+          "include_percentiles": true
+        },
+        "filter": {
+          "query": "source:incident-lab service:payment"
+        },
+        "group_by": []
+      }
+    }
+  }
+}
