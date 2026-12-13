@@ -37,7 +37,7 @@ jobs:
         run: python lab.py test
 
       - name: Unit tests (AI Incident Triage)
-        run: python -m unittest discover -s ai/tests
+        run: python -m unittest discover -s ai-incident-triage/tests
 
       - name: Safety gate checklist
         run: python lab.py gate
@@ -49,7 +49,7 @@ jobs:
         run: python lab.py dry-run
 
       - name: AI Incident Triage self-test (offline, no Claude call)
-        run: python ai/triage.py selftest
+        run: python ai-incident-triage/triage.py selftest
 
   secret-scan:
     runs-on: ubuntu-latest
