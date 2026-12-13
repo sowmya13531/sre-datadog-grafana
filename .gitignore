@@ -7,3 +7,5 @@ ai/out/
 __pycache__/
 .ruff_cache/
 .dd_state.json
+.dd_send_state.json
+.otlab_state.json
